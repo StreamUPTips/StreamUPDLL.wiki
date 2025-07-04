@@ -1,16 +1,11 @@
 
-# Get Alternate Setting
-
-This is used when you need to access a setting from another save directory
+# Getting and Setting Settings
 
 ```cs
- public T GetAlternateSetting<T>(string settingLocation, string key, T defaultValue)
- ```
-
- ```cs
- T GetSetting<T>(string settingName, T defaultValue);
+T GetSetting<T>(string settingName, T defaultValue);
 void SaveSetting(string settingName, object newValue);
 void DeleteSetting(string settingName);
+T GetAlternateSetting<T>(string settingLocation, string key, T defaultValue)
 ```
 
 ```cs
@@ -25,7 +20,7 @@ public class ProductSettings
     }
     
     
-productSettings = JsonConvert.DeserializeObject<ProductSettings>(CPH.GetGlobalVar<string>($"{productNumber}_Product_Settings", true));
+ ProductSettings productSettings = JsonConvert.DeserializeObject<ProductSettings>(CPH.GetGlobalVar<string>($"{productNumber}_Product_Settings", true));
  string text = productSettings.textBox;
  int score = productSettings.scoreValue;
  bool bot = productSettings.bot;
